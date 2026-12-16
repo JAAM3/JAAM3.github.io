@@ -1,7 +1,7 @@
 ---
 layout: single
 author_profile: true
-title: How I Build My E-Porfolio Page
+title: How I Build My E-Portfolio Page
 ---
 
 ## Introduction
@@ -13,7 +13,7 @@ To create a minimal mistakes portfolio, access it here -  [Minimal-Mistakes](htt
 First clone the respository you created
 Then download the zip file to your computer. However, make note that you will only be copying over the contents of that unzipped to to your machine
 Once repository was loaded in VS code I took the following steps to set up the customization
--  I first configured `_config.yml` to use the minimal theme adjusting these default settings
+-  I first configured `_config.yml` to use the minimal mistakes theme adjusting these default settings
 ![alt text](../image.png)
 - I replaced the placeholder logo with my own headshot
 ![alt text](../image-1.png)
