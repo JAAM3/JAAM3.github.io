@@ -1,69 +1,66 @@
 ---
 layout: single
 author_profile: true
-title: Group Assignments
+title: Safety Stock Calculation Project
+toc: true
+toc_label: "Contents"
+toc_sticky: true
 ---
 
 **[View the full project repository on GitHub](https://github.com/jaam3/OM620-Group-Assignments)**
 
-## Assignment 1 
+## Project Overview
+Managing on-hand stock at the right level is a constant challenge. Supply chain disruptions, backorders, and seasonal swings in demand make stockouts hard to prevent, and safety stock is the buffer companies hold to absorb that risk. The goal of this project was to calculate the appropriate safety stock for each finished-goods SKU, using order-quantity variability and lead time from a company's transaction data.
 
-### Project overview
-Our overall objective is to support calculations of stafety stock values for individual SKU's. Assignment 1 focused on cleaning and transforming the dataset by standardizing column names, inspecting for anomalies, identifying and addressing missing values and extracting country informatiobn from manufacturing sites. We also created a separate cloumn containing the full name of each country.
+Getting there took two stages: preparing the transaction data so it could be trusted, then using it to calculate safety stock at several service levels.
 
-#### Question 1
-As you load and inspect your transaction dataframe, you'll notice the column names don't follow a consistent convention. Make the necessary changes to ensure all column names follow the same convention as the metadata.
-![alt text](<Screenshot 2026-11-20 at 5.21.10 PM.png>)
+## Part 1: Preparing the Data
 
-#### Question 2
-Inspect the numeric features of your dataframe with the describe function. Provide a summary of these features, and in case there are any oddities/anomalies in your dataframe, locate and correct them.  Please include a note on any oddities you find and a rationale for your suggested correction. You can do so by including a text note in a corresponding markdown shell.
-![alt text](<Screenshot 2026-11-20 at 5.21.46 PM.png>)
+### Step 1: Standardize the column names
+The transaction data used inconsistent column naming, so the first step was renaming every column to follow the same convention as the metadata. This makes the rest of the code consistent and easier to read.
 
-#### Question 3
-Your transactional dataset includes many missing values. Find and address (in your dataframe) the missing values by column. Again, remember to note the NaN values you found and provide a rationale for your suggested action.
-![alt text](<Screenshot 2026-11-20 at 5.16.52 PM.png>)
+![Code standardizing transaction column names to match the metadata](<Screenshot 2026-11-20 at 5.21.10 PM.png>)
 
-#### Question 4
-To apply broader breakdowns of your transactional dataset, it will be helpful to add a country column. Recall that the metadata indicates the country information is somewhat captured in the site column. Create a new country column by using the manufacturing_site information. To do so, you will need the helper function str.startswith() (here is a link to the official documentation), which is defined for a pandas Series object. As the documentation states, str.startswith() tests if the start of each string element matches a given pattern.
-![alt text](<Screenshot 2026-11-20 at 5.18.49 PM.png>)
+### Step 2: Find and correct anomalies
+Summarizing the numeric columns revealed two problems. Some lead-time values appeared to have been multiplied by 100, so they were corrected back to a realistic scale. We also found 40,630 negative order quantities. These were kept, because they likely represent returns, cancellations, or inventory adjustments rather than errors.
 
-#### Question 5
-It's time to focus on the subset of this dataset we need. Since we ultimately want to calculate safety stock, focus on finished goods designated as "make to stock." Create a filtered subset of your transaction dataset and write appropriate code to answer the following questions (for the filtered data).
-![alt text](<Screenshot 2026-11-20 at 5.19.44 PM.png>)
+![Summary statistics of numeric columns used to identify anomalies](<Screenshot 2026-11-20 at 5.21.46 PM.png>)
 
-### What we found
-We found 612 unique SKU's after filtering for finsihed goods classified as make-to-stock. We identifed 19 known manufacturing sites and 54 known divisions. We found some lead-time anomalies and adjusted the values that appeared to have been multipied by 100. We identifed 40630 negative order quantities but retained the values because they could represent returns, cancellations or inventory adjustments. We labled missing classifications as unknown to preserve useful transactions. 
+### Step 3: Handle missing values
+Missing values were checked column by column. Missing classifications were labeled "unknown" instead of dropped, so useful transactions were not lost.
 
-## Assignment 2
-### Project overview
-Assingment 2 is addressing a key part of inventory managment. There are many challenges in managing on-hand stock at appropriate levels. Because of unforseen challenges, such as supply chain disruptions, backorders, seasonal demand fluctuations, it is difficult to prevent stockouts. Saftey stock is what companies use to mitigate the risk of stockouts. Assignment 2 uses a formuala to evaluate the appropriate level of saftey stock. 
+![Count of missing values by column and the treatment applied](<Screenshot 2026-11-20 at 5.16.52 PM.png>)
 
-The analysis will focus on three objectives:
+### Step 4: Add a country column
+Each manufacturing site code begins with a country code, so we used `str.startswith()` to create a country column, plus a second column with each country's full name. This allows breakdowns by country later on.
 
-1. Transform the transaction dataset to calculate descriptive statistics for each eligible SKU.
-2. Calculate safety stock at service levels of 75%, 90%, and 95%.
-3. Identify the SKUs with the highest and lowest safety stock requirements and calculate the average safety stock.
+![Code creating country columns from manufacturing site codes](<Screenshot 2026-11-20 at 5.18.49 PM.png>)
 
-#### Question 1
-Create a transformed dataset to filter for appropriate SKUs that are also aggregated with the following statistics: minimum, maximum, average, median, variance, and standard deviation of quantity, along with average lead time.
-![alt text](<Screenshot 2026-11-20 at 5.27.12 PM.png>)
+### Step 5: Filter to the SKUs that need safety stock
+Safety stock applies to products kept on hand, so the data was filtered to finished goods designated as make-to-stock. This left 612 unique SKUs, across 19 known manufacturing sites and 54 known divisions.
 
-#### Question 2
-Calculate safety stock for each SKU using the standard deviation of order quantity, average lead time, and Z-scores corresponding to service levels of 75%, 90%, and 95%.
-![alt text](<Screenshot 2026-11-20 at 5.28.19 PM.png>)
+![Filtered make-to-stock finished goods and resulting counts](<Screenshot 2026-11-20 at 5.19.44 PM.png>)
 
-#### Question 3
-For this question, we'll use the 95% service level to identify:
-1. The SKU with the highest safety stock.
-2. The SKU with the lowest safety stock.
-3. The average safety stock across all SKUs.
+## Part 2: Calculating Safety Stock
 
-![alt text](<Screenshot 2026-11-20 at 5.29.20 PM.png>)
-![alt text](<Screenshot 2026-11-20 at 5.29.39 PM.png>)
-![alt text](<Screenshot 2026-11-20 at 5.30.14 PM.png>)
+### Step 6: Summarize each SKU
+For each eligible SKU, we calculated the minimum, maximum, average, median, variance, and standard deviation of order quantity, along with average lead time. The standard deviation and lead time are the two inputs the safety stock formula needs.
 
-#### Question 3 Results
+![Descriptive statistics of order quantity and lead time for each SKU](<Screenshot 2026-11-20 at 5.27.12 PM.png>)
 
-At the 95% service level, SKU `53767219` had the highest safety stock requirement of 372.58 units, while SKU `9BC2A5C4` had the lowest at 52.37.
+### Step 7: Calculate safety stock at three service levels
+Safety stock was calculated for each SKU using the standard deviation of order quantity, average lead time, and the Z-score for each service level: 75%, 90%, and 95%. A higher service level means a lower chance of a stockout, but more stock to hold.
 
-The average safety stock across all 482 SKUs was 141.61 units per SKU. With service level held constant, differences in saftey stock reflect differences in order quantity variability, average lead time, or both.
+![Safety stock for each SKU at 75%, 90%, and 95% service levels](<Screenshot 2026-11-20 at 5.28.19 PM.png>)
+
+### Step 8: Identify the highest, lowest, and average requirements
+Using the 95% service level, we identified the SKUs with the highest and lowest safety stock and the average across all SKUs.
+
+![SKU with the highest safety stock at 95% service level](<Screenshot 2026-11-20 at 5.29.20 PM.png>)
+![SKU with the lowest safety stock at 95% service level](<Screenshot 2026-11-20 at 5.29.39 PM.png>)
+![Average safety stock across all SKUs at 95% service level](<Screenshot 2026-11-20 at 5.30.14 PM.png>)
+
+## Results
+At the 95% service level, SKU `53767219` had the highest safety stock requirement at 372.58 units, while SKU `9BC2A5C4` had the lowest at 52.37 units. The average across all 482 SKUs was 141.61 units.
+
+Because the service level was held constant, these differences come from differences in order-quantity variability, average lead time, or both. SKUs at the top of the list are the ones where unpredictable demand or long lead times put the most stock at risk, and they are the first place to look when reviewing inventory policy.
