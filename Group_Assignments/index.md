@@ -4,6 +4,8 @@ author_profile: true
 title: Group Assignments
 ---
 
+**[View the full project repository on GitHub](https://github.com/jaam3/OM620-Group-Assignments)**
+
 ## Assignment 1 
 
 ### Project overview
