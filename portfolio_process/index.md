@@ -7,12 +7,12 @@ title: How I Built My E-Portfolio Page
 ## Introduction
 Creating customization for your e-portfolio is easy to do with customizable pre-made templates, with many options you may choose from based on personal taste or purpose of portfolio. For my portfolio, I chose to complete the side quest and use the minimal mistakes template.
 ## GitHub
-We created a repository in GitHub and through GitHub desktop we cloned our project. To create our personal page we created a repository with our user name: JAAM/github.io. We adjusted the settings, created a `readme.md` file and commit the changes. A quick start guide can be found here. [GitHub Pages Quickstart](https://docs.github.com/en/pages/quickstart)
+We created a repository in GitHub and through GitHub Desktop we cloned our project. To create our personal page we created a repository with our user name: `jaam3.github.io`. We adjusted the settings, created a `readme.md` file, and committed the changes. A quick start guide can be found here: [GitHub Pages Quickstart](https://docs.github.com/en/pages/quickstart)
 ## Creating your customization
 To create a minimal mistakes portfolio, access it here -  [Minimal-Mistakes](https://github.com/mmistakes/minimal-mistakes)
-First clone the repository you created
-Then download the zip file to your computer. However, make note that you will only be copying over the contents of that unzipped to your machine
-Once repository was loaded in VS code I took the following steps to set up the customization
+1. First, clone the repository you created.
+2. Then, download the Minimal Mistakes zip file to your computer. Note that you will only be copying over the contents of the unzipped folder.
+3. Once the repository was loaded in VS Code, I took the following steps to set up the customization:
 -  I first configured `_config.yml` to use the minimal mistakes theme adjusting these default settings
 ![alt text](../image.png)
 - I replaced the placeholder logo with my own headshot

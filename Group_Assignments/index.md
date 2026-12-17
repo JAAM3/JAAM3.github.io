@@ -27,7 +27,7 @@ Summarizing the numeric columns revealed two problems. Some lead-time values app
 ![Summary statistics of numeric columns used to identify anomalies](<Screenshot 2026-11-20 at 5.21.46 PM.png>)
 
 ### Step 3: Handle missing values
-Transactions without a SKU were removed, since they can't be tied to a product.Missing values were checked column by column. Missing classifications were labeled "unknown" instead of dropped, so useful transactions were not lost.
+Transactions without a SKU were removed, since they can't be tied to a product. Missing values were checked column by column. Missing classifications were labeled "unknown" instead of dropped, so useful transactions were not lost.
 
 ![Count of missing values by column and the treatment applied](<Screenshot 2026-11-20 at 5.16.52 PM.png>)
 
