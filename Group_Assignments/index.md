@@ -10,7 +10,7 @@ toc_sticky: true
 **[View the full project repository on GitHub](https://github.com/JAAM3/OM620_Assignments)**
 
 ## Project Overview
-Managing on-hand stock at the right level is a constant challenge. Supply chain disruptions, backorders, and seasonal swings in demand make stockouts hard to prevent, and safety stock is the buffer companies hold to absorb that risk. The goal of this project was to calculate the appropriate safety stock for each each make to stock (MTS) SKU, using order-quantity variability and lead time from a company's transaction data.
+Managing on-hand stock at the right level is a constant challenge. Supply chain disruptions, backorders, and seasonal swings in demand make stockouts hard to prevent, and safety stock is the buffer companies hold to absorb that risk. The goal of this project was to calculate the appropriate safety stock for each make to stock (MTS) SKU, using order-quantity variability and lead time from a company's transaction data.
 
 Getting there took two stages: preparing the transaction data so it could be trusted, then using it to calculate safety stock at several service levels.
 
@@ -43,7 +43,8 @@ With the data clean, we looked at its scope: 612 unique SKUs across 19 known man
 
 ## Part 2: Calculating Safety Stock
 
-
+### Step 6: Filter to MTS SKUs and summarize each one
+Safety stock applies to products made ahead of demand and held in inventory, so we filtered the data to make-to-stock (MTS) SKUs, which left 482. For each one, we calculated the minimum, maximum, average, median, variance, and standard deviation of order quantity, along with average lead time. The standard deviation and lead time are the two inputs the safety stock formula needs.
 
 ![Descriptive statistics of order quantity and lead time for each SKU](<Screenshot 2026-11-20 at 5.27.12 PM.png>)
 
