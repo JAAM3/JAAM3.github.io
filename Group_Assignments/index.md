@@ -7,10 +7,10 @@ toc_label: "Contents"
 toc_sticky: true
 ---
 
-**[View the full project repository on GitHub](https://github.com/jaam3/OM620-Group-Assignments)**
+**[View the full project repository on GitHub](https://github.com/JAAM3/OM620_Assignments)**
 
 ## Project Overview
-Managing on-hand stock at the right level is a constant challenge. Supply chain disruptions, backorders, and seasonal swings in demand make stockouts hard to prevent, and safety stock is the buffer companies hold to absorb that risk. The goal of this project was to calculate the appropriate safety stock for each finished-goods SKU, using order-quantity variability and lead time from a company's transaction data.
+Managing on-hand stock at the right level is a constant challenge. Supply chain disruptions, backorders, and seasonal swings in demand make stockouts hard to prevent, and safety stock is the buffer companies hold to absorb that risk. The goal of this project was to calculate the appropriate safety stock for each each make to stock (MTS) SKU, using order-quantity variability and lead time from a company's transaction data.
 
 Getting there took two stages: preparing the transaction data so it could be trusted, then using it to calculate safety stock at several service levels.
 
@@ -27,7 +27,7 @@ Summarizing the numeric columns revealed two problems. Some lead-time values app
 ![Summary statistics of numeric columns used to identify anomalies](<Screenshot 2026-11-20 at 5.21.46 PM.png>)
 
 ### Step 3: Handle missing values
-Missing values were checked column by column. Missing classifications were labeled "unknown" instead of dropped, so useful transactions were not lost.
+Transactions without a SKU were removed, since they can't be tied to a product.Missing values were checked column by column. Missing classifications were labeled "unknown" instead of dropped, so useful transactions were not lost.
 
 ![Count of missing values by column and the treatment applied](<Screenshot 2026-11-20 at 5.16.52 PM.png>)
 
@@ -36,15 +36,14 @@ Each manufacturing site code begins with a country code, so we used `str.startsw
 
 ![Code creating country columns from manufacturing site codes](<Screenshot 2026-11-20 at 5.18.49 PM.png>)
 
-### Step 5: Filter to the SKUs that need safety stock
-Safety stock applies to products kept on hand, so the data was filtered to finished goods designated as make-to-stock. This left 612 unique SKUs, across 19 known manufacturing sites and 54 known divisions.
+### Step 5: Explore the cleaned data
+With the data clean, we looked at its scope: 612 unique SKUs across 19 known manufacturing sites and 54 known divisions. We also calculated total sales (order quantity × unit price) and reviewed the top and bottom 10 transactions by quantity and by sales.
 
-![Filtered make-to-stock finished goods and resulting counts](<Screenshot 2026-11-20 at 5.19.44 PM.png>)
+![Unique SKUs, sites, and divisions in the cleaned data](<Screenshot 2026-11-20 at 5.19.44 PM.png>)
 
 ## Part 2: Calculating Safety Stock
 
-### Step 6: Summarize each SKU
-For each eligible SKU, we calculated the minimum, maximum, average, median, variance, and standard deviation of order quantity, along with average lead time. The standard deviation and lead time are the two inputs the safety stock formula needs.
+
 
 ![Descriptive statistics of order quantity and lead time for each SKU](<Screenshot 2026-11-20 at 5.27.12 PM.png>)
 
@@ -61,6 +60,6 @@ Using the 95% service level, we identified the SKUs with the highest and lowest 
 ![Average safety stock across all SKUs at 95% service level](<Screenshot 2026-11-20 at 5.30.14 PM.png>)
 
 ## Results
-At the 95% service level, SKU `53767219` had the highest safety stock requirement at 372.58 units, while SKU `9BC2A5C4` had the lowest at 52.37 units. The average across all 482 SKUs was 141.61 units.
+At the 95% service level, SKU `53767219` had the highest safety stock requirement at 372.58 units, while SKU `9BC2A5C4` had the lowest at 52.37 units. The average across all 482 MTS SKUs was 141.61 units.
 
 Because the service level was held constant, these differences come from differences in order-quantity variability, average lead time, or both. SKUs at the top of the list are the ones where unpredictable demand or long lead times put the most stock at risk, and they are the first place to look when reviewing inventory policy.
